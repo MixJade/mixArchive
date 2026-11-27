@@ -109,10 +109,13 @@
 		</Selections>
 	</Story>
 
-	<!-- 4. 悟道礼包：三选一——静心参悟（80 亿参悟经验）/ 冲击瓶颈 / 暂且合上 -->
+	<!-- 4. 悟道礼包：四选一——静心参悟（80 亿参悟经验）/ 冲击瓶颈 / 涤尽药性 / 暂且合上
+	     涤尽药性：清空 Npc.ElixirFesistance（Dictionary<string,float>，键＝丹药 ThingDef 名，值＝该丹药累计耐药性）。
+	               游戏自带的 Npc.Reborn 重置逻辑同样是调用这个字典的 Clear()，所以直接照做即可。
+	               角色对象走 me.npcObj（地图事件里 me 为当前角色，npcObj 为其 Npc 对象）。 -->
 	<Story Name="Story_Item_JadeStart_TreeExpGift" Parent="BaseFillingStory">
 		<DisplayName>悟道礼包</DisplayName>
-		<Desc>礼包里封着前人的修行心得，另有一线破境之机，只容择一路取用。</Desc>
+		<Desc>礼包里封着前人的修行心得，另有一线破境之机、一剂洗药之方，只容择一路取用。</Desc>
 		<Kind>None</Kind>
 		<Selections>
 			<li>
@@ -145,6 +148,25 @@
 				if not ok then
 					print("[JadeStartMod] 悟道礼包·冲击瓶颈失败: " .. tostring(err));
 					me:AddMsg(XT("清光忽地一滞，终究没能冲开什么。礼包未损，可稍后再试。"));
+				end
+				]]>
+				</OKResult>
+			</li>
+			<li>
+				<Display>涤尽药性</Display>
+				<OKResult>
+				<![CDATA[
+				me:AddMsg(XT("[NAME]拆开礼包，一缕清苦药气自丹田升起，缓缓游走周身经脉……"));
+				local ok, err = pcall(function()
+					--清空耐药字典：键＝丹药名，值＝累计耐药
+					me.npcObj.ElixirFesistance:Clear();
+				end);
+				if ok then
+					story:RemoveBindItem();
+					me:AddMsg(XT("片刻之后，体内积年的药石残毒尽数化去——此前服过的丹药，耐药之数皆归清零。"));
+				else
+					print("[JadeStartMod] 悟道礼包·涤尽药性失败: " .. tostring(err));
+					me:AddMsg(XT("药气刚起便自行散了，终究没能化去什么。礼包未损，可稍后再试。"));
 				end
 				]]>
 				</OKResult>
