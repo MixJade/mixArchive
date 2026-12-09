@@ -20,3 +20,6 @@ add_executable(ElGamal crypt/ElGamal_Sign.c)
 add_executable(HASH_MD5 crypt/HASH_MD5.c)
 #公钥加密算法RSA
 add_executable(RSA_Enc crypt/RSA_Enc.c)
+
+#U盘文件备份（按硬件序列号识别目标U盘，增量同步；配置由程序首次运行时的设置向导生成，格式见 usbBackup/usbBackup.ini）
+add_executable(usbBackup usbBackup/usbBackup.c usbBackup/usbBackup.rc)
