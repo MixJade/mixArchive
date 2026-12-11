@@ -80,9 +80,9 @@ namespace MixSilkSongMod
             // 熔岩钟不消耗
             return false;
         }
-        [HarmonyPatch(typeof(GameMap), "PositionCompassAndCorpse")]
+        [HarmonyPatch(typeof(GameMap), "PositionCompassAndCorpseNoUpdate")]
         [HarmonyPostfix]
-        public static void GameMapPrefix(ref GameMap __instance)
+        public static void CompassNoUpdatePostfix(ref GameMap __instance)
         {
             // 总是有指南针
             // 这个语法专门用来设置类的私有属性(前提不是那种有且只有get的，哪怕没有get/set都行)
