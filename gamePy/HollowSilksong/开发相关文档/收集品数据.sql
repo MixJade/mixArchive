@@ -134,4 +134,10 @@ values  (1, '金属', '骸骨洞窟', '{ "SceneName": "Bone_07", "ID": "Collecta
         (121, '古董', '圣咏音筒：圣咏导引·升天', 'Psalm Cylinder Hang', 'Hang_10(73,17)', '高庭中部澡堂'),
         (122, '古董', '圣咏音筒：圣咏导引·救赎', 'Psalm Cylinder Grindle', 'Coral_42(27,22)', '蚀阶小偷购买'),
         (123, '古董', '圣咏音筒：布道宣讲', 'Psalm Cylinder Library Roof', 'Library_09(26,13)', '图书馆右上隐藏通道'),
-        (124, '古董', '圣歌音筒：管理员旋律（320念珠）', 'Librarian Melody Cylinder', 'Library_10(18,5)', '图书馆底部，主线必拿');
+        (124, '古董', '圣歌音筒：管理员旋律（320念珠）', 'Librarian Melody Cylinder', 'Library_10(18,5)', '图书馆底部，主线必拿'),
+        (125, '盒子', '【海悲丝】纺洛湾商店购买', '"PurchasedBayMemoryLocket": true', 'Bay_Shop(17,7)', null),
+        (126, '盒子', '【海悲丝】劫掠者堡垒', '{"SceneName": "Bay_Fort_Sub", "ID": "BayFortMemoryLocket", "Value": true, "Mutator": 0}', 'Bay_Fort_Sub(12,8)', null),
+        (127, '盒子', '【海悲丝】盐沫庄园钓12种鱼任务', '{"Name": "Bay Linecaster", "Data": {"HasBeenSeen": true, "IsAccepted": true, "CompletedCount": 0, "IsCompleted": true, "WasEverCompleted": true}', 'Bay_Mansion_Interior(358,41)', null),
+        (128, '古董', '【海悲丝】骨卷轴：劫掠者堡垒下层', '{"Name": "Bone Record Bay Fort", "Data": {"IsCollected": true, "IsDeposited": false, "HasSeenInRelicBoard": false}}', 'Bay_Fort_07(104,56)', ''),
+        (129, '古董', '【海悲丝】圣咏戒律：盐沫庄园', 'Seal Chit Bay Mansion Basement', 'Bay_Mansion_Basement(113,1)', ''),
+        (130, '古董', '【海悲丝】圣咏音筒：溺亡海渊右侧椅子水池', '{"Name": "Psalm Cylinder Bay Kelp Caves", "Data": {"IsCollected": true, "IsDeposited": false, "HasSeenInRelicBoard": false}', 'Bay_Cave_07(105,42)', '');
